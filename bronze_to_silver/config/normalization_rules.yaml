@@ -1,0 +1,320 @@
+# ============================================================================
+# Semantic Normalization Rules Configuration
+# ============================================================================
+# Rules for standardizing variant values to canonical forms
+
+cuisines:
+  Italian:
+    - italian
+    - italia
+    - italiano
+    - tuscan
+    - sicilian
+    - neapolitan
+  
+  Mexican:
+    - mexican
+    - mexicano
+    - tex-mex
+    - texmex
+    - tex mex
+    - southwestern
+  
+  Indian:
+    - indian
+    - north indian
+    - south indian
+    - bengali
+    - punjabi
+    - gujarati
+    - maharashtrian
+    - kerala
+    - tamil
+  
+  Chinese:
+    - chinese
+    - cantonese
+    - sichuan
+    - szechuan
+    - mandarin
+    - hunan
+    - shanghai
+  
+  Japanese:
+    - japanese
+    - sushi
+    - ramen
+    - udon
+  
+  Thai:
+    - thai
+    - thailand
+  
+  French:
+    - french
+    - francais
+    - provencal
+    - alsatian
+  
+  American:
+    - american
+    - usa
+    - southern
+    - new england
+    - cajun
+    - creole
+  
+  Mediterranean:
+    - mediterranean
+    - greek
+    - turkish
+    - lebanese
+    - middle eastern
+  
+  Korean:
+    - korean
+    - k-food
+  
+  Vietnamese:
+    - vietnamese
+    - vietnam
+  
+  Spanish:
+    - spanish
+    - tapas
+    - paella
+  
+  Caribbean:
+    - caribbean
+    - jamaican
+    - cuban
+    - puerto rican
+  
+  African:
+    - african
+    - ethiopian
+    - moroccan
+    - nigerian
+  
+  Latin American:
+    - latin american
+    - south american
+    - peruvian
+    - brazilian
+    - argentinian
+
+difficulty:
+  easy:
+    - easy
+    - simple
+    - quick
+    - beginner
+    - basic
+    - straightforward
+    - effortless
+  
+  medium:
+    - medium
+    - moderate
+    - intermediate
+    - average
+    - standard
+  
+  hard:
+    - hard
+    - difficult
+    - advanced
+    - expert
+    - challenging
+    - complex
+    - professional
+
+meal_type:
+  breakfast:
+    - breakfast
+    - brunch
+    - morning
+    - am
+  
+  lunch:
+    - lunch
+    - midday
+    - noon
+    - luncheon
+  
+  dinner:
+    - dinner
+    - supper
+    - evening
+    - pm
+    - main course
+  
+  snack:
+    - snack
+    - snacking
+    - appetizer
+    - starter
+    - hors d'oeuvre
+  
+  dessert:
+    - dessert
+    - sweet
+    - pudding
+    - treat
+  
+  beverage:
+    - beverage
+    - drink
+    - cocktail
+    - smoothie
+  
+  side:
+    - side
+    - side dish
+    - accompaniment
+
+source_type:
+  vendor:
+    - vendor
+    - partner
+    - supplier
+    - external
+  
+  user_generated:
+    - user
+    - ugc
+    - user generated
+    - community
+    - submitted
+  
+  editorial:
+    - editorial
+    - curated
+    - editor
+    - staff
+  
+  ai_generated:
+    - ai
+    - generated
+    - synthetic
+
+# Unit conversions
+units:
+  time:
+    # Convert all to minutes
+    minute:
+      - min
+      - mins
+      - minute
+      - minutes
+      - m
+    hour:
+      - hour
+      - hours
+      - hr
+      - hrs
+      - h
+    day:
+      - day
+      - days
+      - d
+  
+  weight:
+    # Convert all to grams
+    gram:
+      - g
+      - gram
+      - grams
+      - gm
+    kilogram:
+      - kg
+      - kilogram
+      - kilograms
+      - kilo
+    ounce:
+      - oz
+      - ounce
+      - ounces
+    pound:
+      - lb
+      - lbs
+      - pound
+      - pounds
+  
+  volume:
+    # Convert all to milliliters
+    milliliter:
+      - ml
+      - milliliter
+      - milliliters
+      - mL
+    liter:
+      - l
+      - liter
+      - liters
+      - L
+    cup:
+      - cup
+      - cups
+      - c
+    tablespoon:
+      - tbsp
+      - tablespoon
+      - tablespoons
+      - T
+    teaspoon:
+      - tsp
+      - teaspoon
+      - teaspoons
+      - t
+    fluid_ounce:
+      - fl oz
+      - fluid ounce
+      - fluid ounces
+
+# Conversion factors
+conversion_factors:
+  time:
+    hour: 60        # 1 hour = 60 minutes
+    day: 1440       # 1 day = 1440 minutes
+  
+  weight:
+    kilogram: 1000  # 1 kg = 1000 g
+    ounce: 28.35    # 1 oz ≈ 28.35 g
+    pound: 453.59   # 1 lb ≈ 453.59 g
+  
+  volume:
+    liter: 1000     # 1 L = 1000 mL
+    cup: 236.59     # 1 cup ≈ 236.59 mL
+    tablespoon: 14.79  # 1 tbsp ≈ 14.79 mL
+    teaspoon: 4.93     # 1 tsp ≈ 4.93 mL
+    fluid_ounce: 29.57 # 1 fl oz ≈ 29.57 mL
+
+# LLM prompts for ambiguous normalizations
+llm_prompts:
+  cuisine_normalization: |
+    Normalize the following cuisine name to a standard category.
+    
+    Input: {cuisine_input}
+    
+    Standard categories: Italian, Mexican, Indian, Chinese, Japanese, Thai, French, American, Mediterranean, Korean, Vietnamese, Spanish, Caribbean, African, Latin American
+    
+    Respond with JSON: {{"normalized": "standard category name", "confidence": 0.0-1.0, "reasoning": "brief explanation"}}
+  
+  difficulty_normalization: |
+    Normalize the following difficulty level to: easy, medium, or hard.
+    
+    Input: {difficulty_input}
+    Context: {recipe_description}
+    
+    Respond with JSON: {{"normalized": "easy/medium/hard", "confidence": 0.0-1.0, "reasoning": "brief explanation"}}
+  
+  meal_type_normalization: |
+    Normalize the following meal type to a standard category.
+    
+    Input: {meal_type_input}
+    
+    Standard categories: breakfast, lunch, dinner, snack, dessert, beverage, side
+    
+    Respond with JSON: {{"normalized": "standard category", "confidence": 0.0-1.0, "reasoning": "brief explanation"}}
+

@@ -1,0 +1,293 @@
+# ============================================================================
+# Silver Field Mappings Configuration
+# ============================================================================
+# Maps Bronze JSONB payload fields to Silver typed columns
+# Format: silver_table -> payload_source -> json_key: silver_column
+
+recipes:
+  raw_payload:
+    # Core recipe fields
+    title: title
+    recipe_title: title
+    name: title
+    description: description
+    desc: description
+    summary: description
+    cuisine: cuisine
+    origin: cuisine
+    meal_type: meal_type
+    meal: meal_type
+    course: meal_type
+    category: meal_type
+    difficulty: difficulty
+    skill_level: difficulty
+    
+    # Time fields (convert to INTEGER minutes)
+    prep_time: prep_time_minutes
+    prep_time_minutes: prep_time_minutes
+    preparation_time: prep_time_minutes
+    cook_time: cook_time_minutes
+    cook_time_minutes: cook_time_minutes
+    cooking_time: cook_time_minutes
+    total_time: total_time_minutes
+    total_time_minutes: total_time_minutes
+    minutes: total_time_minutes  # Common field name in some sources
+    
+    # Servings
+    servings: servings
+    serves: servings
+    yield: servings
+    
+    # Structured data (preserve as JSONB)
+    instructions: instructions
+    steps: instructions
+    directions: instructions
+    method: instructions
+    ingredients: ingredients
+    ingredient_list: ingredients
+    items: ingredients
+    ingredients_parsed: ingredients_parsed
+    
+    # URLs and metadata
+    image_url: image_url
+    image_url_original: image_url
+    image: image_url
+    photo_url: image_url
+    source_url: source_url
+    url: source_url
+    link: source_url
+    language: language_code
+    language_code: language_code
+    locale: language_code
+    
+    # Source tracking
+    source_record_id: source_record_id
+    vendor_id: vendor_id
+    created_by: created_by_user_id
+    
+  nutrition_payload:
+    # Macronutrients
+    calories: calories
+    kcal: calories
+    energy: calories
+    protein: protein_g
+    protein_g: protein_g
+    carbs: total_carbs_g
+    carbohydrates: total_carbs_g
+    total_carbs: total_carbs_g
+    total_carbs_g: total_carbs_g
+    fat: total_fat_g
+    total_fat: total_fat_g
+    total_fat_g: total_fat_g
+    saturated_fat: saturated_fat_g
+    saturated_fat_g: saturated_fat_g
+    fiber: dietary_fiber_g
+    dietary_fiber: dietary_fiber_g
+    dietary_fiber_g: dietary_fiber_g
+    sugar: total_sugars_g
+    sugars: total_sugars_g
+    total_sugars: total_sugars_g
+    total_sugars_g: total_sugars_g
+    sodium: sodium_mg
+    sodium_mg: sodium_mg
+    
+    # Macro percentages
+    percent_protein: percent_calories_protein
+    percent_fat: percent_calories_fat
+    percent_carbs: percent_calories_carbs
+
+products:
+  raw_payload:
+    # Core product fields
+    name: name
+    product_name: name
+    product_name_en: name
+    product_name_fr: name
+    generic_name: name
+    generic_name_en: name
+    abbreviated_product_name: name
+    title: name
+    brand: brand
+    brands: brand
+    manufacturer: brand
+    description: description
+    barcode: barcode
+    upc: barcode
+    ean: barcode
+    gtin: barcode
+    sku: barcode
+    gtin_type: gtin_type
+    
+    # Category and classification
+    category: category_code
+    category_code: category_code
+    dept: category_code
+    
+    # Pricing
+    price: price
+    unit_price: price
+    cost: price
+    currency: currency
+    
+    # Weight and serving info
+    package_weight: package_weight
+    net_weight: package_weight
+    package_weight_g: package_weight_g
+    serving_size: serving_size
+    serving_size_g: serving_size_g
+    servings_per_container: servings_per_container
+    
+    # URLs
+    image_url: image_url
+    product_url: product_url
+    url: product_url
+    
+    # Other metadata
+    country_of_origin: country_of_origin
+    status: status
+    source_record_id: source_record_id
+    
+    # Ingredients
+    ingredients: ingredients
+    ingredients_list: ingredients
+    ingredients_parsed: ingredients_parsed
+    ingredients_list_parsed: ingredients_parsed
+    
+  nutrition_payload:
+    # Same nutrition mapping as recipes
+    calories: calories
+    protein: protein_g
+    total_fat: total_fat_g
+    saturated_fat: saturated_fat_g
+    trans_fat: trans_fat_g
+    polyunsaturated_fat: polyunsaturated_fat_g
+    monounsaturated_fat: monounsaturated_fat_g
+    cholesterol: cholesterol_mg
+    sodium: sodium_mg
+    total_carbs: total_carbs_g
+    dietary_fiber: dietary_fiber_g
+    total_sugars: total_sugars_g
+    added_sugars: added_sugars_g
+    sugar_alcohols: sugar_alcohols_g
+    vitamin_a: vitamin_a_mcg
+    vitamin_c: vitamin_c_mg
+    vitamin_d: vitamin_d_mcg
+    calcium: calcium_mg
+    iron: iron_mg
+    potassium: potassium_mg
+
+ingredients:
+  raw_payload:
+    name: name
+    ingredient_name: name
+    ingredient: name
+    type: ingredient_type
+    category: category
+    description: description
+    usda_fdc_id: usda_fdc_id
+    fdc_id: usda_fdc_id
+    is_allergen: is_allergen
+    is_additive: is_additive
+    regulatory_status: regulatory_status
+    source_record_id: source_record_id
+  
+  nutrition_payload:
+    # Per 100g nutrition
+    calories: calories
+    protein: protein_g
+    total_fat: total_fat_g
+    saturated_fat: saturated_fat_g
+    trans_fat: trans_fat_g
+    cholesterol: cholesterol_mg
+    sodium: sodium_mg
+    total_carbs: total_carbs_g
+    dietary_fiber: dietary_fiber_g
+    total_sugars: total_sugars_g
+    vitamin_a: vitamin_a_mcg
+    vitamin_c: vitamin_c_mg
+    vitamin_d: vitamin_d_mcg
+    calcium: calcium_mg
+    iron: iron_mg
+    potassium: potassium_mg
+
+product_categories:
+  raw_payload:
+    code: code
+    category_code: code
+    name: name
+    label: name
+    parent_code: parent_code
+    parent: parent_code
+    level: level
+    hierarchy_level: level
+    path: path
+    description: description
+    source_record_id: source_record_id
+
+allergens:
+  raw_payload:
+    code: code
+    allergen_code: code
+    name: name
+    allergen: name
+    common_names: common_names
+    category: category
+    is_top_9: is_top_9
+    severity: severity_typical
+    description: description
+    region: regulatory_region
+    source_record_id: source_record_id
+
+diets:
+  raw_payload:
+    code: code
+    diet_code: code
+    name: name
+    diet: name
+    category: category
+    description: description
+    source_record_id: source_record_id
+
+households:
+  raw_payload:
+    household_name: household_name
+    name: household_name
+    primary_email: primary_account_email
+    email: primary_account_email
+    account_status: account_status
+    status: account_status
+    household_type: household_type
+    type: household_type
+    total_members: total_members
+    members: total_members
+    country: location_country
+    region: location_region
+    state: location_region
+    city: location_city
+    postal_code: location_postal_code
+    zip: location_postal_code
+    source_record_id: source_record_id
+
+b2c_customers:
+  raw_payload:
+    email: email
+    full_name: full_name
+    name: full_name
+    first_name: first_name
+    last_name: last_name
+    birth_month: birth_month
+    birth_year: birth_year
+    date_of_birth: date_of_birth
+    dob: date_of_birth
+    age: age
+    gender: gender
+    sex: gender
+    phone: phone
+    household_role: household_role
+    role: household_role
+    is_profile_owner: is_profile_owner
+    account_status: account_status
+    status: account_status
+    customer_type: customer_type
+    source_record_id: source_record_id
+

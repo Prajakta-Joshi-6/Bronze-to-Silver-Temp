@@ -1,0 +1,224 @@
+# ============================================================================
+# Data Quality Rules Configuration
+# ============================================================================
+# Defines validation rules for Silver layer data quality checks
+# Format: table -> rule_code -> {check: condition, severity: level, message: text}
+
+recipes:
+  MISSING_TITLE:
+    check: "title IS NULL OR title = ''"
+    severity: error
+    message: "Recipe title is required"
+    
+  MISSING_INGREDIENTS:
+    check: "ingredients IS NULL OR jsonb_array_length(ingredients) = 0"
+    severity: error
+    message: "Recipe must have at least one ingredient"
+    
+  MISSING_INSTRUCTIONS:
+    check: "instructions IS NULL OR instructions::text = '[]' OR instructions::text = '{}'"
+    severity: error
+    message: "Recipe must have cooking instructions"
+    
+  PREP_TIME_EXCESSIVE:
+    check: "prep_time_minutes > 1440"
+    severity: warning
+    message: "Prep time exceeds 24 hours - verify accuracy"
+    
+  COOK_TIME_EXCESSIVE:
+    check: "cook_time_minutes > 2880"
+    severity: warning
+    message: "Cook time exceeds 48 hours - verify accuracy"
+    
+  MISSING_PREP_TIME:
+    check: "prep_time_minutes IS NULL OR prep_time_minutes = 0"
+    severity: warning
+    message: "Prep time missing or zero"
+    
+  SUSPICIOUS_SERVINGS:
+    check: "servings < 1 OR servings > 100"
+    severity: warning
+    message: "Servings count seems unusual"
+    
+  MISSING_CUISINE:
+    check: "cuisine IS NULL OR cuisine = ''"
+    severity: info
+    message: "Cuisine information not provided"
+    
+  MISSING_MEAL_TYPE:
+    check: "meal_type IS NULL OR meal_type = ''"
+    severity: info
+    message: "Meal type not specified"
+    
+  MISSING_NUTRITION:
+    check: "calories IS NULL AND protein_g IS NULL AND total_carbs_g IS NULL AND total_fat_g IS NULL"
+    severity: info
+    message: "No nutrition information provided"
+    
+  CALORIES_MISMATCH:
+    check: "calories IS NOT NULL AND protein_g IS NOT NULL AND total_carbs_g IS NOT NULL AND total_fat_g IS NOT NULL AND ABS(calories - (protein_g * 4 + total_carbs_g * 4 + total_fat_g * 9)) > 50"
+    severity: warning
+    message: "Calories don't match macronutrient breakdown"
+    
+  NEGATIVE_NUTRITION:
+    check: "calories < 0 OR protein_g < 0 OR total_carbs_g < 0 OR total_fat_g < 0"
+    severity: error
+    message: "Nutrition values cannot be negative"
+
+products:
+  MISSING_NAME:
+    check: "name IS NULL OR name = ''"
+    severity: error
+    message: "Product name is required"
+    
+  MISSING_BRAND:
+    check: "brand IS NULL OR brand = ''"
+    severity: warning
+    message: "Product brand not specified"
+    
+  MISSING_BARCODE:
+    check: "barcode IS NULL OR barcode = ''"
+    severity: info
+    message: "Product barcode not provided"
+    
+  INVALID_BARCODE_LENGTH:
+    check: "barcode IS NOT NULL AND length(barcode) NOT IN (8, 12, 13, 14)"
+    severity: warning
+    message: "Barcode length doesn't match standard UPC/EAN format"
+    
+  NEGATIVE_PRICE:
+    check: "price < 0"
+    severity: error
+    message: "Price cannot be negative"
+    
+  SUSPICIOUS_PRICE:
+    check: "price > 10000"
+    severity: warning
+    message: "Price seems unusually high - verify accuracy"
+    
+  MISSING_SERVING_SIZE:
+    check: "serving_size IS NULL OR serving_size = ''"
+    severity: warning
+    message: "Serving size information missing"
+    
+  INVALID_SERVINGS_PER_CONTAINER:
+    check: "servings_per_container < 0.1 OR servings_per_container > 1000"
+    severity: warning
+    message: "Servings per container value seems unusual"
+    
+  MISSING_CATEGORY:
+    check: "category_code IS NULL OR category_code = ''"
+    severity: info
+    message: "Product category not specified"
+    
+  NUTRITION_WITHOUT_SERVING_SIZE:
+    check: "calories IS NOT NULL AND serving_size_g IS NULL"
+    severity: warning
+    message: "Nutrition provided but serving size missing"
+
+ingredients:
+  MISSING_NAME:
+    check: "name IS NULL OR name = ''"
+    severity: error
+    message: "Ingredient name is required"
+    
+  MISSING_CATEGORY:
+    check: "category IS NULL OR category = ''"
+    severity: info
+    message: "Ingredient category not specified"
+    
+  ALLERGEN_NOT_FLAGGED:
+    check: "name ILIKE ANY(ARRAY['%milk%', '%egg%', '%peanut%', '%tree nut%', '%soy%', '%wheat%', '%fish%', '%shellfish%']) AND is_allergen = FALSE"
+    severity: warning
+    message: "Ingredient name suggests allergen but not flagged"
+
+product_categories:
+  MISSING_NAME:
+    check: "name IS NULL OR name = ''"
+    severity: error
+    message: "Category name is required"
+    
+  MISSING_CODE:
+    check: "code IS NULL OR code = ''"
+    severity: error
+    message: "Category code is required"
+    
+  INVALID_LEVEL:
+    check: "level < 0 OR level > 10"
+    severity: warning
+    message: "Category hierarchy level seems unusual"
+
+allergens:
+  MISSING_NAME:
+    check: "name IS NULL OR name = ''"
+    severity: error
+    message: "Allergen name is required"
+    
+  MISSING_CODE:
+    check: "code IS NULL OR code = ''"
+    severity: error
+    message: "Allergen code is required"
+
+diets:
+  MISSING_NAME:
+    check: "name IS NULL OR name = ''"
+    severity: error
+    message: "Diet name is required"
+    
+  MISSING_CODE:
+    check: "code IS NULL OR code = ''"
+    severity: error
+    message: "Diet code is required"
+
+households:
+  MISSING_HOUSEHOLD_NAME:
+    check: "household_name IS NULL OR household_name = ''"
+    severity: warning
+    message: "Household name not provided"
+    
+  MISSING_EMAIL:
+    check: "primary_account_email IS NULL OR primary_account_email = ''"
+    severity: error
+    message: "Primary account email is required"
+    
+  INVALID_EMAIL:
+    check: "primary_account_email IS NOT NULL AND primary_account_email !~ '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'"
+    severity: error
+    message: "Primary email format is invalid"
+    
+  INVALID_MEMBER_COUNT:
+    check: "total_members < 1 OR total_members > 50"
+    severity: warning
+    message: "Total members count seems unusual"
+
+b2c_customers:
+  MISSING_EMAIL:
+    check: "email IS NULL OR email = ''"
+    severity: warning
+    message: "Customer email not provided"
+    
+  INVALID_EMAIL:
+    check: "email IS NOT NULL AND email !~ '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'"
+    severity: error
+    message: "Customer email format is invalid"
+    
+  MISSING_FULL_NAME:
+    check: "full_name IS NULL OR full_name = ''"
+    severity: error
+    message: "Customer full name is required"
+    
+  INVALID_AGE:
+    check: "age < 0 OR age > 150"
+    severity: error
+    message: "Customer age is invalid"
+    
+  BIRTH_YEAR_MISMATCH:
+    check: "age IS NOT NULL AND birth_year IS NOT NULL AND ABS(EXTRACT(YEAR FROM CURRENT_DATE) - birth_year - age) > 1"
+    severity: warning
+    message: "Age and birth year don't match"
+    
+  INVALID_BIRTH_MONTH:
+    check: "birth_month < 1 OR birth_month > 12"
+    severity: error
+    message: "Birth month must be between 1 and 12"
+

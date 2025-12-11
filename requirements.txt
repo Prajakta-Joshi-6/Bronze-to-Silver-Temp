@@ -1,0 +1,30 @@
+# Bronze-to-Silver Transformation Pipeline Requirements
+# =====================================================
+
+# Core dependencies
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# LangChain & LangGraph for agentic orchestration
+langchain>=0.1.0
+langchain-openai>=0.1.0
+langgraph>=0.0.26
+
+# Database
+supabase>=2.0.3
+
+# Data processing
+pandas>=2.1.0
+
+# Optional: Language detection (for legacy support)
+langdetect>=1.0.9
+
+# Utilities
+tqdm>=4.66.0
+
+# Development dependencies (optional)
+# pytest>=7.4.0
+# pytest-cov>=4.1.0
+# black>=23.0.0
+# ruff>=0.1.0
+

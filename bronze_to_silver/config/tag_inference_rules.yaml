@@ -1,0 +1,376 @@
+# ============================================================================
+# Tag Inference Rules Configuration
+# ============================================================================
+# Rules for inferring diet_tags, allergen_tags, and flag_tags from recipe data
+
+diet_tags:
+  vegan:
+    description: "Contains no animal products"
+    exclude_ingredients:
+      - chicken
+      - beef
+      - pork
+      - lamb
+      - turkey
+      - duck
+      - fish
+      - salmon
+      - tuna
+      - shrimp
+      - seafood
+      - shellfish
+      - egg
+      - eggs
+      - milk
+      - cheese
+      - butter
+      - cream
+      - yogurt
+      - honey
+      - gelatin
+      - whey
+      - casein
+      - lactose
+    require_all_excluded: true
+    confidence_threshold: 0.9
+  
+  vegetarian:
+    description: "Contains no meat or fish"
+    exclude_ingredients:
+      - chicken
+      - beef
+      - pork
+      - lamb
+      - turkey
+      - duck
+      - fish
+      - salmon
+      - tuna
+      - shrimp
+      - seafood
+      - shellfish
+      - meat
+      - bacon
+      - ham
+      - sausage
+    require_all_excluded: true
+    confidence_threshold: 0.9
+  
+  pescatarian:
+    description: "Contains no meat but may include fish"
+    exclude_ingredients:
+      - chicken
+      - beef
+      - pork
+      - lamb
+      - turkey
+      - duck
+      - meat
+    include_ingredients:
+      - fish
+      - salmon
+      - tuna
+      - seafood
+    confidence_threshold: 0.8
+  
+  gluten_free:
+    description: "Contains no gluten-containing ingredients"
+    exclude_ingredients:
+      - wheat
+      - barley
+      - rye
+      - flour
+      - bread
+      - pasta
+      - noodles
+      - couscous
+      - seitan
+      - soy sauce
+      - beer
+    require_all_excluded: true
+    confidence_threshold: 0.85
+  
+  dairy_free:
+    description: "Contains no dairy products"
+    exclude_ingredients:
+      - milk
+      - cheese
+      - butter
+      - cream
+      - yogurt
+      - whey
+      - casein
+      - lactose
+      - ghee
+      - paneer
+    require_all_excluded: true
+    confidence_threshold: 0.9
+  
+  keto:
+    description: "Low carbohydrate, high fat"
+    max_carbs_per_serving: 10
+    max_carbs_percentage: 10
+    min_fat_percentage: 60
+    exclude_ingredients:
+      - sugar
+      - bread
+      - pasta
+      - rice
+      - potato
+      - corn
+      - flour
+    confidence_threshold: 0.75
+  
+  paleo:
+    description: "Emphasizes whole foods, excludes processed foods and grains"
+    exclude_ingredients:
+      - grain
+      - wheat
+      - bread
+      - pasta
+      - dairy
+      - legume
+      - bean
+      - peanut
+      - soy
+      - processed
+    confidence_threshold: 0.7
+  
+  low_carb:
+    description: "Reduced carbohydrate content"
+    max_carbs_per_serving: 20
+    max_carbs_percentage: 25
+    confidence_threshold: 0.8
+  
+  high_protein:
+    description: "High protein content"
+    min_protein_per_serving: 20
+    min_protein_percentage: 30
+    confidence_threshold: 0.8
+
+allergen_tags:
+  milk:
+    description: "Contains dairy/milk products"
+    keywords:
+      - milk
+      - cheese
+      - cream
+      - butter
+      - yogurt
+      - whey
+      - casein
+      - lactose
+      - dairy
+      - ghee
+      - paneer
+      - ricotta
+      - mozzarella
+      - parmesan
+  
+  eggs:
+    description: "Contains eggs"
+    keywords:
+      - egg
+      - eggs
+      - mayonnaise
+      - meringue
+      - albumin
+  
+  fish:
+    description: "Contains fish"
+    keywords:
+      - fish
+      - salmon
+      - tuna
+      - cod
+      - halibut
+      - tilapia
+      - anchovies
+      - sardines
+  
+  shellfish:
+    description: "Contains shellfish"
+    keywords:
+      - shrimp
+      - crab
+      - lobster
+      - prawns
+      - clams
+      - mussels
+      - oysters
+      - scallops
+      - shellfish
+  
+  tree_nuts:
+    description: "Contains tree nuts"
+    keywords:
+      - almond
+      - cashew
+      - walnut
+      - pecan
+      - pistachio
+      - hazelnut
+      - macadamia
+      - brazil nut
+      - pine nut
+  
+  peanuts:
+    description: "Contains peanuts"
+    keywords:
+      - peanut
+      - peanuts
+      - peanut butter
+  
+  wheat:
+    description: "Contains wheat"
+    keywords:
+      - wheat
+      - flour
+      - bread
+      - pasta
+      - noodle
+      - couscous
+      - bulgur
+      - semolina
+  
+  soy:
+    description: "Contains soy"
+    keywords:
+      - soy
+      - soya
+      - tofu
+      - edamame
+      - tempeh
+      - soy sauce
+      - miso
+
+flag_tags:
+  quick_meal:
+    description: "Can be prepared quickly"
+    total_time_max: 30
+  
+  slow_cooker:
+    description: "Suitable for slow cooker"
+    cook_time_min: 240
+    keywords:
+      - slow cooker
+      - crockpot
+      - slow cook
+  
+  one_pot:
+    description: "Single pot/pan meal"
+    keywords:
+      - one pot
+      - one pan
+      - single pot
+      - sheet pan
+  
+  meal_prep:
+    description: "Good for meal preparation"
+    keywords:
+      - meal prep
+      - make ahead
+      - freezer friendly
+      - batch cooking
+  
+  kid_friendly:
+    description: "Suitable for children"
+    keywords:
+      - kid friendly
+      - family friendly
+      - children
+      - kids
+  
+  budget_friendly:
+    description: "Economical ingredients"
+    keywords:
+      - budget
+      - cheap
+      - economical
+      - affordable
+  
+  low_sodium:
+    description: "Low sodium content"
+    max_sodium_per_serving: 140
+  
+  low_sugar:
+    description: "Low sugar content"
+    max_sugar_per_serving: 5
+  
+  high_fiber:
+    description: "High fiber content"
+    min_fiber_per_serving: 5
+  
+  low_calorie:
+    description: "Low calorie content"
+    max_calories_per_serving: 300
+  
+  comfort_food:
+    description: "Comfort food category"
+    keywords:
+      - comfort
+      - hearty
+      - cozy
+      - warming
+  
+  holiday:
+    description: "Holiday or special occasion"
+    keywords:
+      - holiday
+      - thanksgiving
+      - christmas
+      - easter
+      - celebration
+  
+  summer:
+    description: "Summer seasonal"
+    keywords:
+      - summer
+      - grilled
+      - bbq
+      - barbecue
+      - cold
+      - refreshing
+  
+  winter:
+    description: "Winter seasonal"
+    keywords:
+      - winter
+      - warm
+      - soup
+      - stew
+      - roasted
+
+# LLM prompts for ambiguous cases
+llm_prompts:
+  diet_tag_inference: |
+    Analyze the following recipe and determine if it fits the dietary category: {diet_tag}.
+    
+    Recipe title: {title}
+    Description: {description}
+    Ingredients: {ingredients}
+    
+    Dietary criteria for {diet_tag}:
+    {criteria}
+    
+    Respond with JSON: {{"matches": true/false, "confidence": 0.0-1.0, "reasoning": "brief explanation"}}
+  
+  allergen_detection: |
+    Analyze the following recipe ingredients and identify any allergens present.
+    
+    Ingredients: {ingredients}
+    
+    Check for these allergen categories: milk, eggs, fish, shellfish, tree_nuts, peanuts, wheat, soy.
+    
+    Respond with JSON: {{"allergens": ["allergen1", "allergen2"], "reasoning": "explanation"}}
+  
+  flag_tag_suggestion: |
+    Based on the recipe details below, suggest relevant flag tags (quick_meal, meal_prep, kid_friendly, etc.).
+    
+    Recipe: {title}
+    Prep time: {prep_time} minutes
+    Cook time: {cook_time} minutes
+    Description: {description}
+    
+    Respond with JSON: {{"suggested_flags": ["flag1", "flag2"], "reasoning": "explanation"}}
+
